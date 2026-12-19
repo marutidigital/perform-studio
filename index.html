@@ -1,6 +1,1355 @@
-cd ~/Downloads/perform-studio
-pbpaste > index.html
-ls -lh index.html
-git add index.html
-git commit -m "Add index.html"
-git push
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perform Studio Genève — Coaching Sportif Privé & Performance | Sylvain Delobel</title>
+  <meta name="description" content="Perform Studio Genève — Studio privé de coaching sportif 1-to-1 à Avenue de Chamonix 7, 1207 Genève. 22 prestations sur-mesure, tarifs CHF transparents, dirigé par Sylvain Delobel." />
+
+  <!-- Google Fonts: Anton, Barlow Condensed, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060608',
+            charcoal: '#0E0E12',
+            panel: '#14141A',
+            cobalt: '#0057FF',
+            'cobalt-glow': '#2B75FF',
+          },
+          fontFamily: {
+            anton: ['Anton', 'sans-serif'],
+            barlow: ['Barlow Condensed', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lenis Smooth Scroll CDN -->
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <style>
+    /* Base Reset & Theme */
+    :root {
+      --bg-obsidian: #060608;
+      --bg-charcoal: #0E0E12;
+      --bg-panel: #14141A;
+      --accent-cobalt: #0057FF;
+      --header-height: 5rem;
+      scroll-padding-top: calc(var(--header-height) + 1px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html:not(.lenis-smooth) { scroll-behavior: smooth; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #F4F5F7;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Film-Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 0);
+      background-size: 3px 3px;
+      mix-blend-mode: overlay;
+    }
+
+    /* Top Cobalt Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #0057FF 0%, #4D8EFF 100%);
+      box-shadow: 0 0 14px rgba(0, 87, 255, 0.85);
+      z-index: 100;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.06s linear;
+    }
+
+    /* Kinetic Infinite Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* 3D Tilted Card Deck */
+    .deck-stage {
+      perspective: 1200px;
+    }
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+      will-change: transform, opacity;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Accordion Smooth Height Transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item.active .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060608;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F222C;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0057FF;
+    }
+
+    /* Cobalt Glow Utility */
+    .cobalt-glow {
+      box-shadow: 0 0 32px rgba(0, 87, 255, 0.35);
+    }
+    .scanner-beam {
+      box-shadow: 0 0 20px 3px rgba(0, 87, 255, 0.95), 0 0 45px 8px rgba(0, 87, 255, 0.5);
+    }
+
+    /* Glass Header */
+    .glass-nav {
+      background: rgba(6, 6, 8, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-bar {
+      height: var(--header-height);
+    }
+
+    #mobile-menu {
+      max-height: calc(100dvh - var(--header-height));
+      overflow-y: auto;
+    }
+
+    @media (max-width: 639px) {
+      :root { --header-height: 4.25rem; }
+
+      .header-bar, .header-bar .header-controls { gap: 0.375rem; }
+      .header-bar .header-brand { gap: 0.5rem; }
+      .header-brand .brand-mark { width: 2.125rem; height: 2.125rem; font-size: 1rem; }
+      .header-brand .brand-name { font-size: clamp(0.78rem, 3.3vw, 1rem); letter-spacing: 0.04em; }
+      .header-brand .brand-location { font-size: 0.625rem; letter-spacing: 0.16em; }
+      .header-controls .language-switcher { padding: 2px; }
+      .language-switcher button { min-width: 2.25rem; min-height: 2.5rem; padding-inline: 0.375rem; }
+      #mobile-menu-btn {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+      }
+
+      #hero {
+        min-height: 0;
+        padding-block: 0;
+      }
+      .hero-media { bottom: auto; height: 100svh; }
+      #hero-bg-img {
+        height: 100%;
+        object-position: 55% center;
+        opacity: 0.85;
+        transform: none;
+        will-change: auto;
+      }
+      .hero-media .hero-gradient {
+        background: linear-gradient(180deg, rgba(6, 6, 8, 0.18) 0%, rgba(6, 6, 8, 0.46) 32%, rgba(6, 6, 8, 0.92) 68%, var(--bg-obsidian) 100%);
+      }
+      .hero-media .hero-gradient-side { display: none; }
+      .hero-intro {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 100svh;
+        padding-top: clamp(8.5rem, 27svh, 15rem);
+        padding-bottom: 1.5rem;
+      }
+      .hero-intro h1 {
+        font-size: clamp(2.375rem, 11.65vw, 4.25rem);
+        line-height: 0.98;
+      }
+      .hero-intro p { margin-top: 1rem; }
+      .hero-intro .hero-address {
+        align-self: flex-start;
+        margin-bottom: 1rem;
+        padding: 0.4rem 0.65rem;
+      }
+      .hero-address [data-i18n] { font-size: 0.6875rem; letter-spacing: 0.12em; }
+      .hero-intro .hero-actions { gap: 0.625rem; margin-top: 1.25rem; }
+      .hero-actions a {
+        min-height: 3rem;
+        padding: 0.65rem 0.75rem;
+        font-size: 0.75rem;
+        text-align: center;
+      }
+
+      .hero-content .hero-stats {
+        gap: 0;
+        margin: 0 0 1.25rem;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        background: var(--bg-panel);
+      }
+      .hero-stats > div {
+        padding: 0.75rem;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        backdrop-filter: none;
+      }
+      .hero-stats > div:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.1); }
+      .hero-stats > div:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+
+      main > section[id]:not(#hero) { padding-block: 3.75rem; }
+      #studio .studio-photo { aspect-ratio: 4 / 3; }
+
+      #category-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: -0.375rem -1rem 1rem;
+        padding: 0.5rem 1rem 0.75rem;
+      }
+      #category-filters button {
+        flex: 0 0 auto;
+        min-height: 2.75rem;
+        white-space: nowrap;
+      }
+      #category-filters .cobalt-glow { box-shadow: none; }
+      #card-deck { height: clamp(16rem, 75vw, 23rem); }
+      #services .deck-controls { margin-top: 1rem; padding: 0.75rem; }
+      #services-accordion .accordion-item > button { padding-inline: 0.875rem; gap: 0.625rem; }
+      .accordion-item .service-name { white-space: normal; overflow-wrap: anywhere; }
+      .accordion-item .service-info, .accordion-item .service-price { gap: 0.5rem; }
+      .accordion-item .service-price span { font-size: 0.95rem; }
+      .accordion-item .accordion-inner button { min-height: 2.75rem; }
+
+      #booking-form { padding: 1.125rem; }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white selection:bg-cobalt selection:text-white">
+
+  <!-- Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Fixed Top Cobalt Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ==================== STICKY GLASSMORPHIC HEADER ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <div class="header-bar max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="header-brand flex shrink-0 items-center gap-3 group">
+        <div class="brand-mark w-10 h-10 rounded-xl bg-cobalt flex items-center justify-center font-anton text-xl tracking-wider text-white cobalt-glow group-hover:scale-105 transition-transform">
+          PS
+        </div>
+        <div class="leading-none whitespace-nowrap">
+          <div class="brand-name font-anton text-lg sm:text-xl tracking-wider uppercase text-white">PERFORM STUDIO</div>
+          <div class="brand-location font-barlow text-xs tracking-[0.24em] uppercase text-cobalt-glow font-semibold">GENÈVE · 1207</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-8 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-300">
+        <a href="#studio" class="hover:text-white transition-colors" data-i18n="nav_studio">Le Studio</a>
+        <a href="#services" class="hover:text-white transition-colors" data-i18n="nav_services">22 Services & Tarifs</a>
+        <a href="#transformation" class="hover:text-white transition-colors" data-i18n="nav_method">Méthode</a>
+        <a href="#coach" class="hover:text-white transition-colors" data-i18n="nav_coach">Sylvain Delobel</a>
+        <a href="#booking" class="hover:text-white transition-colors" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Language Switcher + CTA -->
+      <div class="header-controls flex shrink-0 items-center gap-3">
+        <!-- Bilingual FR / EN Toggle -->
+        <div class="language-switcher flex items-center bg-panel border border-white/10 rounded-full p-1" role="group" aria-label="Language switcher">
+          <button id="btn-lang-fr" onclick="setLanguage('fr')" class="px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all bg-cobalt text-white">
+            FR
+          </button>
+          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all text-zinc-400 hover:text-white">
+            EN
+          </button>
+        </div>
+
+        <a href="#booking" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-glow text-white text-xs font-bold uppercase tracking-wider transition-all cobalt-glow" data-i18n="nav_cta">
+          Bilan Découverte
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl bg-panel border border-white/10 text-zinc-200 hover:text-white" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <nav id="mobile-menu" class="hidden lg:hidden bg-charcoal/95 backdrop-blur-xl border-b border-white/10 px-4 py-3">
+      <a href="#studio" class="flex min-h-11 items-center px-3 text-sm font-semibold uppercase tracking-wider text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_studio">Le Studio</a>
+      <a href="#services" class="flex min-h-11 items-center px-3 text-sm font-semibold uppercase tracking-wider text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_services">22 Services & Tarifs</a>
+      <a href="#transformation" class="flex min-h-11 items-center px-3 text-sm font-semibold uppercase tracking-wider text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_method">Méthode</a>
+      <a href="#coach" class="flex min-h-11 items-center px-3 text-sm font-semibold uppercase tracking-wider text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_coach">Sylvain Delobel</a>
+      <a href="#booking" class="mt-2 flex min-h-11 items-center justify-center px-4 py-3 rounded-xl bg-cobalt text-white text-xs font-bold uppercase tracking-wider" data-i18n="nav_cta">Bilan Découverte</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="hero" class="relative min-h-screen flex flex-col justify-end pt-28 pb-12 sm:pb-16 overflow-hidden">
+      <!-- Parallax Background Image -->
+      <div class="hero-media absolute inset-0 z-0 overflow-hidden">
+        <img
+          id="hero-bg-img"
+          src=""
+          fetchpriority="high"
+          alt="Perform Studio Genève — Private Strength & Conditioning Studio"
+          class="w-full h-[118%] object-cover object-center opacity-50 scale-105 will-change-transform"
+        />
+        <div class="hero-gradient absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-obsidian/35"></div>
+        <div class="hero-gradient-side absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/40 to-transparent"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="hero-content relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <div class="hero-intro">
+          <!-- Address Badge -->
+          <div class="hero-address inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-panel/80 border border-white/15 backdrop-blur-md mb-6">
+            <span class="w-2 h-2 shrink-0 rounded-full bg-cobalt motion-safe:animate-pulse"></span>
+            <span class="font-barlow text-xs sm:text-sm tracking-[0.2em] uppercase text-zinc-200 font-semibold" data-i18n="hero_badge">
+              Avenue de Chamonix 7 · 1207 Genève · Studio Privé
+            </span>
+          </div>
+
+          <!-- Oversized Anton Headline -->
+          <h1 class="font-anton uppercase tracking-tight leading-[0.92] text-5xl sm:text-7xl lg:text-[7.25rem] text-white max-w-5xl">
+            <span data-i18n="hero_title_1">FORGEZ VOTRE</span><br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-cobalt-glow" data-i18n="hero_title_2">PERFORMANCE.</span>
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-zinc-300 text-base sm:text-lg leading-relaxed" data-i18n="hero_subtitle">
+            Coaching sportif 1-to-1 d'élite au cœur des Eaux-Vives. Espace 100% privatisé, programmation athlétique sur-mesure et suivi 360° dirigé par Sylvain Delobel.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="hero-actions mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a href="#services" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-cobalt hover:bg-cobalt-glow text-white font-bold text-sm uppercase tracking-wider transition-all cobalt-glow">
+              <span data-i18n="hero_cta_1">Voir les 22 Services & Tarifs</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <a href="#booking" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-panel/80 hover:bg-white/10 border border-white/15 text-white font-bold text-sm uppercase tracking-wider backdrop-blur-md transition-all">
+              <span data-i18n="hero_cta_2">Bilan Découverte</span>
+              <svg class="w-4 h-4 shrink-0 text-cobalt-glow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4-Column Metrics Strip -->
+        <div class="hero-stats mt-14 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-4 rounded-2xl bg-panel/55 border border-white/10 backdrop-blur-md">
+            <div class="font-anton text-3xl sm:text-4xl text-white">22</div>
+            <div class="font-barlow uppercase tracking-widest text-xs sm:text-sm text-zinc-400 mt-1" data-i18n="metric_1">Prestations Sur-Mesure</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-panel/55 border border-white/10 backdrop-blur-md">
+            <div class="font-anton text-3xl sm:text-4xl text-cobalt-glow">100%</div>
+            <div class="font-barlow uppercase tracking-widest text-xs sm:text-sm text-zinc-400 mt-1" data-i18n="metric_2">Espace Privatisé 1-to-1</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-panel/55 border border-white/10 backdrop-blur-md">
+            <div class="font-anton text-3xl sm:text-4xl text-white">1207</div>
+            <div class="font-barlow uppercase tracking-widest text-xs sm:text-sm text-zinc-400 mt-1" data-i18n="metric_3">Genève · Eaux-Vives</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-panel/55 border border-white/10 backdrop-blur-md">
+            <div class="font-anton text-3xl sm:text-4xl text-white">CHF</div>
+            <div class="font-barlow uppercase tracking-widest text-xs sm:text-sm text-zinc-400 mt-1" data-i18n="metric_4">Tarifs Clairs & Transparents</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. KINETIC INFINITE MARQUEE ==================== -->
+    <section class="py-5 bg-cobalt border-y border-white/15 overflow-hidden select-none" aria-label="Specialties">
+      <div class="marquee-track flex items-center gap-10 font-anton uppercase text-2xl sm:text-3xl tracking-wider text-white">
+        <span>COACHING PRIVÉ 1-TO-1</span><span class="opacity-40">✦</span>
+        <span>HYPERTROPHIE & FORCE</span><span class="opacity-40">✦</span>
+        <span>BOXING & CONDITIONING</span><span class="opacity-40">✦</span>
+        <span>RÉATHLÉTISATION</span><span class="opacity-40">✦</span>
+        <span>MOBILITÉ & POSTURE</span><span class="opacity-40">✦</span>
+        <span>NUTRITION DE PERFORMANCE</span><span class="opacity-40">✦</span>
+        <span>GENÈVE EAUX-VIVES 1207</span><span class="opacity-40">✦</span>
+        <!-- Duplicate for seamless loop -->
+        <span>COACHING PRIVÉ 1-TO-1</span><span class="opacity-40">✦</span>
+        <span>HYPERTROPHIE & FORCE</span><span class="opacity-40">✦</span>
+        <span>BOXING & CONDITIONING</span><span class="opacity-40">✦</span>
+        <span>RÉATHLÉTISATION</span><span class="opacity-40">✦</span>
+        <span>MOBILITÉ & POSTURE</span><span class="opacity-40">✦</span>
+        <span>NUTRITION DE PERFORMANCE</span><span class="opacity-40">✦</span>
+        <span>GENÈVE EAUX-VIVES 1207</span><span class="opacity-40">✦</span>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SCROLL-SCALING STUDIO SHOWCASE ==================== -->
+    <section id="studio" class="py-20 sm:py-28 bg-charcoal relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="font-barlow uppercase tracking-[0.25em] text-cobalt-glow text-sm font-bold" data-i18n="studio_kicker">SANCTUAIRE DE PERFORMANCE</span>
+            <h2 class="font-anton uppercase text-4xl sm:text-6xl text-white mt-2 leading-none" data-i18n="studio_title">ZÉRO DISTRACTION. RÉSULTATS PURS.</h2>
+          </div>
+          <p class="max-w-md text-zinc-400 text-sm sm:text-base leading-relaxed" data-i18n="studio_desc">
+            Un studio confidentiel équipé de matériel de force olympique, racks professionnels et zones de mobilité. Réservé exclusivement à votre séance.
+          </p>
+        </div>
+
+        <!-- 16:9 Scroll-Scaling Image Frame -->
+        <div class="studio-photo relative rounded-3xl overflow-hidden border border-white/10 bg-panel aspect-video shadow-2xl">
+          <img
+            id="studio-showcase-img"
+            src=""
+            loading="lazy"
+            alt="Perform Studio Genève Interior"
+            class="w-full h-full object-cover will-change-transform transition-transform duration-150 ease-out"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 flex flex-wrap items-center justify-between gap-4">
+            <div class="px-4 py-2 rounded-xl bg-obsidian/80 backdrop-blur-md border border-white/10">
+              <span class="font-barlow uppercase tracking-widest text-xs text-cobalt-glow font-bold">AVENUE DE CHAMONIX 7</span>
+              <div class="text-xs sm:text-sm text-zinc-200 font-medium">1207 Genève · Parking & Accès Privé</div>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-cobalt/90 backdrop-blur-md text-xs font-bold uppercase tracking-widest text-white">
+              100% PRIVATE STUDIO
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ALL 22 SERVICES & CHF PRICING ==================== -->
+    <section id="services" class="py-20 sm:py-28 bg-obsidian relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-barlow uppercase tracking-[0.25em] text-cobalt-glow text-sm font-bold" data-i18n="services_kicker">CARTE DES PRESTATIONS</span>
+            <h2 class="font-anton uppercase text-4xl sm:text-6xl text-white mt-2 leading-none" data-i18n="services_title">22 SERVICES & TARIFS CHF</h2>
+          </div>
+          <p class="max-w-lg text-zinc-400 text-sm sm:text-base" data-i18n="services_subtitle">
+            Sélectionnez une catégorie ou cliquez sur une prestation pour explorer les détails et réserver votre créneau en un clic.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-filters" class="flex flex-wrap gap-2.5 mb-12">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Split Interactive Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Column (Sticky): 3D Tilted Photo Card Deck -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="relative deck-stage h-[420px] sm:h-[480px] w-full" id="card-deck">
+              <!-- Cards rendered by JS -->
+            </div>
+
+            <!-- Deck Navigation Controls -->
+            <div class="deck-controls mt-6 flex items-center justify-between gap-3 bg-panel border border-white/10 rounded-2xl p-4">
+              <div class="min-w-0">
+                <div class="text-xs font-barlow uppercase tracking-widest text-cobalt-glow font-bold" id="deck-category-label">COACHING PRIVÉ</div>
+                <div class="font-anton text-lg sm:text-xl text-white tracking-wide mt-0.5 truncate max-w-[210px] sm:max-w-[260px]" id="deck-title-label">Coaching Privé 1-to-1</div>
+              </div>
+              <div class="flex shrink-0 items-center gap-2">
+                <button id="deck-prev" class="w-11 h-11 rounded-xl bg-charcoal hover:bg-cobalt border border-white/10 flex items-center justify-center text-white transition-colors" aria-label="Previous service">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button id="deck-next" class="w-11 h-11 rounded-xl bg-charcoal hover:bg-cobalt border border-white/10 flex items-center justify-center text-white transition-colors" aria-label="Next service">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Scrollable 22-Service Accordion -->
+          <div class="lg:col-span-7 space-y-3" id="services-accordion">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. B&W TO COLOR TRANSFORMATION SCANNER BEAM ==================== -->
+    <section id="transformation" class="py-20 sm:py-28 bg-charcoal border-y border-white/5 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="font-barlow uppercase tracking-[0.25em] text-cobalt-glow text-sm font-bold" data-i18n="scan_kicker">PROTOCOLE DE TRANSFORMATION</span>
+          <h2 class="font-anton uppercase text-4xl sm:text-6xl text-white mt-2 leading-none" data-i18n="scan_title">DE L'INTENTION À LA PERFORMANCE</h2>
+          <p class="text-zinc-400 text-sm sm:text-base mt-4" data-i18n="scan_desc">
+            Faites glisser le faisceau cobalt ou scrollez pour révéler la méthode Perform Studio : biomécanique, intensité calibrée et progression mesurable.
+          </p>
+        </div>
+
+        <!-- Interactive Comparison Container -->
+        <div id="scanner-container" class="relative max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/15 aspect-[16/9] select-none cursor-ew-resize touch-pan-y shadow-2xl">
+          <!-- Base Layer: Full Color -->
+          <img id="scanner-color-img" src="" loading="lazy" alt="Perform Studio Transformation Color" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+
+          <!-- Overlay Layer: High-Contrast B&W Clipped -->
+          <div id="scanner-bw-layer" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+            <img id="scanner-bw-img" src="" loading="lazy" alt="Perform Studio Transformation Monochrome" class="w-full h-full object-cover grayscale contrast-125 brightness-75" />
+          </div>
+
+          <!-- Badges -->
+          <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-lg bg-obsidian/80 backdrop-blur-md border border-white/10 text-xs font-barlow uppercase tracking-widest text-zinc-300 pointer-events-none">
+            RAW POTENTIAL
+          </div>
+          <div class="absolute top-4 right-4 px-3.5 py-1.5 rounded-lg bg-cobalt/90 backdrop-blur-md text-xs font-barlow uppercase tracking-widest text-white font-bold pointer-events-none">
+            PERFORM CALIBRATED
+          </div>
+
+          <!-- Glowing Cobalt Vertical Beam + Handle -->
+          <div id="scanner-beam" class="absolute top-0 bottom-0 w-1 bg-cobalt scanner-beam pointer-events-none" style="left: 50%;">
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-obsidian border-2 border-cobalt flex items-center justify-center text-white shadow-xl">
+              <svg class="w-5 h-5 text-cobalt-glow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. COACH PROFILE — SYLVAIN DELOBEL ==================== -->
+    <section id="coach" class="py-20 sm:py-28 bg-obsidian">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Portrait Card -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-panel aspect-[4/5] shadow-2xl group">
+              <img id="coach-portrait-img" src="" loading="lazy" alt="Sylvain Delobel — Head Coach Perform Studio Genève" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6">
+                <div class="inline-block px-3 py-1 rounded-md bg-cobalt text-xs font-bold uppercase tracking-widest text-white mb-2">HEAD COACH & FOUNDER</div>
+                <div class="font-anton text-3xl uppercase text-white tracking-wide">SYLVAIN DELOBEL</div>
+                <div class="text-xs text-zinc-300 font-barlow uppercase tracking-widest mt-1">10+ ANS D'EXPERTISE · GENÈVE</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio & Highlights -->
+          <div class="lg:col-span-7">
+            <span class="font-barlow uppercase tracking-[0.25em] text-cobalt-glow text-sm font-bold" data-i18n="coach_kicker">VOTRE COACH</span>
+            <h2 class="font-anton uppercase text-4xl sm:text-6xl text-white mt-2 leading-none" data-i18n="coach_title">SYLVAIN DELOBEL</h2>
+            <p class="mt-6 text-zinc-300 text-base sm:text-lg leading-relaxed" data-i18n="coach_bio_1">
+              Fort de plus de 10 ans d'expérience auprès de dirigeants, athlètes exigeants et particuliers à Genève, Sylvain Delobel a fondé Perform Studio avec une vision claire : offrir un accompagnement d'une précision chirurgicale dans un cadre totalement privé.
+            </p>
+            <p class="mt-4 text-zinc-400 text-sm sm:text-base leading-relaxed" data-i18n="coach_bio_2">
+              Chaque séance combine préparation physique, prévention des blessures, boxe fonctionnelle et optimisation nutritionnelle pour bâtir un corps fort, athlétique et durable.
+            </p>
+
+            <!-- 3 Highlight Cards -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-panel border border-white/10">
+                <div class="font-anton text-3xl text-cobalt-glow">1-TO-1</div>
+                <div class="text-xs uppercase tracking-widest font-semibold text-zinc-300 mt-1" data-i18n="coach_h1">Exclusivité Totale</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-panel border border-white/10">
+                <div class="font-anton text-3xl text-white">360°</div>
+                <div class="text-xs uppercase tracking-widest font-semibold text-zinc-300 mt-1" data-i18n="coach_h2">Approche Holistique</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-panel border border-white/10">
+                <div class="font-anton text-3xl text-white">1207</div>
+                <div class="text-xs uppercase tracking-widest font-semibold text-zinc-300 mt-1" data-i18n="coach_h3">Genève Eaux-Vives</div>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <a href="#booking" class="inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-cobalt hover:bg-cobalt-glow text-white font-bold text-sm uppercase tracking-wider transition-all cobalt-glow" data-i18n="coach_cta">
+                Réserver un Bilan avec Sylvain
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. BOOKING & CONTACT FORM ==================== -->
+    <section id="booking" class="py-20 sm:py-28 bg-charcoal border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="font-barlow uppercase tracking-[0.25em] text-cobalt-glow text-sm font-bold" data-i18n="book_kicker">PRENDRE RENDEZ-VOUS</span>
+              <h2 class="font-anton uppercase text-4xl sm:text-6xl text-white mt-2 leading-none" data-i18n="book_title">DÉMARREZ AUJOURD'HUI.</h2>
+              <p class="mt-4 text-zinc-400 text-sm sm:text-base leading-relaxed" data-i18n="book_desc">
+                Choisissez votre prestation parmi nos 22 services. Sylvain vous recontacte sous 24h pour confirmer votre premier créneau au studio.
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-2">
+              <div class="p-5 rounded-2xl bg-panel border border-white/10 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-cobalt/15 border border-cobalt/30 flex items-center justify-center text-cobalt-glow shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold" data-i18n="info_address_label">ADRESSE DU STUDIO</div>
+                  <div class="text-white font-semibold mt-0.5">Avenue de Chamonix 7, 1207 Genève</div>
+                  <div class="text-xs text-zinc-400 mt-0.5">Suisse · Quartier des Eaux-Vives</div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-panel border border-white/10 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-cobalt/15 border border-cobalt/30 flex items-center justify-center text-cobalt-glow shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold" data-i18n="info_hours_label">HORAIRES</div>
+                  <div class="text-white font-semibold mt-0.5" data-i18n="info_hours_val">Lun – Sam : 06:30 – 21:00</div>
+                  <div class="text-xs text-zinc-400 mt-0.5" data-i18n="info_hours_sub">Sur rendez-vous uniquement</div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-panel border border-white/10 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-cobalt/15 border border-cobalt/30 flex items-center justify-center text-cobalt-glow shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold">CONTACT DIRECT</div>
+                  <a href="mailto:info@performstudio.ch" class="text-white font-semibold hover:text-cobalt-glow transition-colors mt-0.5 block">info@performstudio.ch</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form Column -->
+          <div class="lg:col-span-7">
+            <form id="booking-form" class="p-6 sm:p-10 rounded-3xl bg-panel border border-white/10 shadow-2xl space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="input-name" class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_name">Nom Complet *</label>
+                  <input type="text" id="input-name" autocomplete="name" required placeholder="Alex Martin" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors" />
+                </div>
+                <div>
+                  <label for="input-email" class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_email">Email *</label>
+                  <input type="email" id="input-email" autocomplete="email" required placeholder="alex@exemple.ch" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="input-phone" class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_phone">Téléphone</label>
+                  <input type="tel" id="input-phone" autocomplete="tel" placeholder="+41 79 000 00 00" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors" />
+                </div>
+                <div class="min-w-0">
+                  <label for="booking-service-select" class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_service">Prestation Souhaitée (22 Services) *</label>
+                  <select id="booking-service-select" required class="w-full max-w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white focus:outline-none focus:border-cobalt transition-colors">
+                    <!-- Populated with all 22 services by JS -->
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="input-message" class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_message">Objectifs & Disponibilités</label>
+                <textarea id="input-message" rows="4" placeholder="Prise de muscle, perte de poids, préparation physique, créneaux matin/soir..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-xl bg-cobalt hover:bg-cobalt-glow text-white font-bold text-sm uppercase tracking-widest transition-all cobalt-glow" data-i18n="form_submit">
+                Envoyer ma demande de réservation
+              </button>
+
+              <!-- Confirmation Banner (No alert()) -->
+              <div id="booking-feedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm font-medium"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-10 bg-obsidian border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs text-zinc-500">
+      <div class="flex flex-wrap justify-center sm:justify-start items-center gap-2">
+        <span class="font-anton text-white tracking-wider text-sm">PERFORM STUDIO GENÈVE</span>
+        <span>· Avenue de Chamonix 7, 1207 Genève</span>
+      </div>
+      <div>© <span id="year"></span> Perform Studio Genève — Sylvain Delobel. Tous droits réservés.</div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * CENTRALIZED IMAGE MAP
+     * Swap any URL below with local files from your Fightness/ folder (e.g., './Fightness/hero.jpg')
+     */
+    const SITE_IMAGES = {
+      hero: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85',
+      studio: 'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1800&q=85',
+      scanner: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1800&q=85',
+      coach: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=1200&q=85',
+      cat_private: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=80',
+      cat_packs: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1000&q=80',
+      cat_duo: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=80',
+      cat_assess: 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1000&q=80',
+      cat_online: 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=80',
+      cat_boxing: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1000&q=80',
+    };
+
+    const FALLBACK_IMG = 'https://placehold.co/1200x800/0E0E12/0057FF?text=PERFORM+STUDIO+GENEVE';
+
+    /**
+     * ALL 22 SERVICES & EXACT CHF PRICING (BILINGUAL FR / EN)
+     */
+    const SERVICES = [
+      // 1. Coaching Privé (6)
+      { id: 1, cat: 'private', price: 'CHF 150', duration: '60 min', img: SITE_IMAGES.cat_private,
+        fr: { title: 'Coaching Privé 1-to-1 (Séance Unique)', desc: 'Séance individuelle 100% sur-mesure en studio privatisé : force, hypertrophie, perte de poids ou conditionnement.' },
+        en: { title: 'Private 1-to-1 Coaching (Single Session)', desc: '100% bespoke individual session in our private studio: strength, hypertrophy, fat loss, or conditioning.' } },
+      { id: 2, cat: 'private', price: 'CHF 110', duration: '45 min', img: SITE_IMAGES.cat_private,
+        fr: { title: 'Coaching Express Haute Intensité', desc: 'Format optimisé 45 minutes pour les agendas chargés : intensité métabolique et efficacité maximale.' },
+        en: { title: 'Express High-Intensity Coaching', desc: 'Optimized 45-minute format for busy executives: metabolic intensity and maximum efficiency.' } },
+      { id: 3, cat: 'private', price: 'CHF 180', duration: '60 min', img: SITE_IMAGES.cat_private,
+        fr: { title: 'Coaching à Domicile ou Extérieur (Genève)', desc: 'Votre coach se déplace à votre domicile, hôtel ou parc à Genève avec le matériel adapté.' },
+        en: { title: 'Home or Outdoor Coaching (Geneva)', desc: 'Your coach comes to your home, hotel, or Geneva park with dedicated training equipment.' } },
+      { id: 4, cat: 'private', price: 'CHF 160', duration: '60 min', img: SITE_IMAGES.cat_packs,
+        fr: { title: 'Préparation Physique Spécifique Sport', desc: 'Développement de la puissance, explosivité et endurance pour tennis, ski, golf, trail ou sports de combat.' },
+        en: { title: 'Sport-Specific Athletic Conditioning', desc: 'Power, explosiveness, and endurance programming tailored for tennis, skiing, golf, trail, or combat sports.' } },
+      { id: 5, cat: 'private', price: 'CHF 160', duration: '60 min', img: SITE_IMAGES.cat_assess,
+        fr: { title: 'Réathlétisation & Post-Blessure', desc: 'Reprise progressive et sécurisée après blessure ou chirurgie, en lien avec vos objectifs fonctionnels.' },
+        en: { title: 'Rehab & Post-Injury Return to Sport', desc: 'Progressive, safe return to training following injury or surgery, focused on joint stability and strength.' } },
+      { id: 6, cat: 'private', price: 'CHF 150', duration: '60 min', img: SITE_IMAGES.cat_boxing,
+        fr: { title: 'Boxing & Athletic Conditioning', desc: 'Travail technique aux pattes d’ours combiné à un conditionnement cardio-musculaire intense.' },
+        en: { title: 'Boxing & Athletic Conditioning', desc: 'Technical pad work combined with high-output cardiovascular and muscular conditioning.' } },
+
+      // 2. Packs Séances (5)
+      { id: 7, cat: 'packs', price: 'CHF 725', duration: '5 × 60 min', img: SITE_IMAGES.cat_packs,
+        fr: { title: 'Pack Découverte — 5 Séances', desc: 'CHF 145 / séance. Idéal pour lancer une dynamique solide et maîtriser les fondamentaux techniques.' },
+        en: { title: 'Starter Pack — 5 Sessions', desc: 'CHF 145 / session. Ideal to build momentum and master foundational movement patterns.' } },
+      { id: 8, cat: 'packs', price: 'CHF 1\'400', duration: '10 × 60 min', img: SITE_IMAGES.cat_packs,
+        fr: { title: 'Pack Progression — 10 Séances', desc: 'CHF 140 / séance. Suivi structuré sur 1 à 2 mois avec ajustements continus des charges.' },
+        en: { title: 'Progression Pack — 10 Sessions', desc: 'CHF 140 / session. Structured 1–2 month coaching block with progressive overload tracking.' } },
+      { id: 9, cat: 'packs', price: 'CHF 2\'600', duration: '20 × 60 min', img: SITE_IMAGES.cat_packs,
+        fr: { title: 'Pack Transformation — 20 Séances', desc: 'CHF 130 / séance. Programme complet de recomposition corporelle avec bilans intermédiaires inclus.' },
+        en: { title: 'Transformation Pack — 20 Sessions', desc: 'CHF 130 / session. Complete body recomposition block including mid-point progress assessments.' } },
+      { id: 10, cat: 'packs', price: 'CHF 3\'750', duration: '30 × 60 min', img: SITE_IMAGES.cat_packs,
+        fr: { title: 'Pack Performance — 30 Séances', desc: 'CHF 125 / séance. Accompagnement saisonnier pour résultats athlétiques profonds et durables.' },
+        en: { title: 'Performance Pack — 30 Sessions', desc: 'CHF 125 / session. Seasonal athletic coaching for deep, sustainable physical results.' } },
+      { id: 11, cat: 'packs', price: 'CHF 4\'800', duration: '40 × 60 min', img: SITE_IMAGES.cat_packs,
+        fr: { title: 'Pack Élite Annuel — 40 Séances', desc: 'CHF 120 / séance. Notre tarif le plus avantageux avec priorité d’agenda et suivi 360°.' },
+        en: { title: 'Elite Annual Pack — 40 Sessions', desc: 'CHF 120 / session. Our best per-session rate with priority scheduling and 360° support.' } },
+
+      // 3. Duo & Small Group (4)
+      { id: 12, cat: 'duo', price: 'CHF 190', duration: '60 min · 2 pers.', img: SITE_IMAGES.cat_duo,
+        fr: { title: 'Coaching Duo — Séance Unique', desc: 'Entraînez-vous à deux (couple, amis ou collègues) dans le studio privatisé — CHF 95 par personne.' },
+        en: { title: 'Duo Coaching — Single Session', desc: 'Train together (partner, friend, or colleague) in our private studio — CHF 95 per person.' } },
+      { id: 13, cat: 'duo', price: 'CHF 1\'800', duration: '10 × 60 min · 2 pers.', img: SITE_IMAGES.cat_duo,
+        fr: { title: 'Pack Duo — 10 Séances', desc: 'CHF 90 / personne par séance. Motivation partagée et programmation adaptée à vos deux profils.' },
+        en: { title: 'Duo Pack — 10 Sessions', desc: 'CHF 90 / person per session. Shared motivation with programming tailored to both athletes.' } },
+      { id: 14, cat: 'duo', price: 'CHF 3\'400', duration: '20 × 60 min · 2 pers.', img: SITE_IMAGES.cat_duo,
+        fr: { title: 'Pack Duo — 20 Séances', desc: 'CHF 85 / personne par séance. Transformation à deux sur plusieurs mois avec suivi complet.' },
+        en: { title: 'Duo Pack — 20 Sessions', desc: 'CHF 85 / person per session. Multi-month duo transformation with comprehensive tracking.' } },
+      { id: 15, cat: 'duo', price: 'CHF 240', duration: '60 min · 3–4 pers.', img: SITE_IMAGES.cat_duo,
+        fr: { title: 'Small Group Privé (3 à 4 personnes)', desc: 'Séance privée en petit groupe : énergie collective, exigence technique et zéro attente.' },
+        en: { title: 'Private Small Group (3–4 people)', desc: 'Private small-group training: collective energy, technical precision, and zero waiting.' } },
+
+      // 4. Bilans & Nutrition (4)
+      { id: 16, cat: 'assess', price: 'CHF 120', duration: '60 min', img: SITE_IMAGES.cat_assess,
+        fr: { title: 'Bilan Découverte & Analyse Biomécanique', desc: 'Évaluation complète posture, mobilité, force et composition corporelle + feuille de route.' },
+        en: { title: 'Discovery Assessment & Biomechanical Screen', desc: 'Full posture, mobility, strength, and body composition evaluation plus your custom roadmap.' } },
+      { id: 17, cat: 'assess', price: 'CHF 140', duration: '60 min', img: SITE_IMAGES.cat_assess,
+        fr: { title: 'Consultation Nutrition & Performance', desc: 'Stratégie alimentaire personnalisée, calcul des apports et plan pratique adapté à votre rythme.' },
+        en: { title: 'Performance Nutrition Consultation', desc: 'Personalized nutrition strategy, macro targets, and practical meal structure for your lifestyle.' } },
+      { id: 18, cat: 'assess', price: 'CHF 90', duration: '45 min', img: SITE_IMAGES.cat_assess,
+        fr: { title: 'Séance Mobilité, Posture & Récupération', desc: 'Décompression articulaire, travail respiratoire et libération myofasciale ciblée.' },
+        en: { title: 'Mobility, Posture & Recovery Session', desc: 'Joint decompression, breathwork, and targeted myofascial release for longevity.' } },
+      { id: 19, cat: 'assess', price: 'CHF 120', duration: 'Plan 6 sem.', img: SITE_IMAGES.cat_assess,
+        fr: { title: 'Programmation d’Entraînement Sur-Mesure', desc: 'Planification détaillée sur 6 semaines (salle ou maison) avec vidéos et charges cibles.' },
+        en: { title: 'Custom 6-Week Training Program', desc: 'Detailed 6-week training plan (gym or home) with exercise videos and load targets.' } },
+
+      // 5. Online & Corporate (3)
+      { id: 20, cat: 'online', price: 'CHF 290 / mois', duration: 'Suivi continu', img: SITE_IMAGES.cat_online,
+        fr: { title: 'Coaching Online 360° (À distance)', desc: 'Application dédiée, programmation hebdomadaire, analyse vidéo de vos mouvements et check-in.' },
+        en: { title: '360° Online Coaching (Remote)', desc: 'Dedicated app, weekly programming, movement video feedback, and weekly coach check-ins.' } },
+      { id: 21, cat: 'online', price: 'CHF 650 / mois', duration: '4 séances + Online', img: SITE_IMAGES.cat_online,
+        fr: { title: 'Programme Hybride (Studio + Online)', desc: '4 séances privées par mois au studio combinées au suivi digital complet entre vos séances.' },
+        en: { title: 'Hybrid Program (Studio + Online)', desc: '4 private studio sessions per month combined with full digital coaching between sessions.' } },
+      { id: 22, cat: 'online', price: 'CHF 350', duration: '60 min · Entreprise', img: SITE_IMAGES.cat_online,
+        fr: { title: 'Corporate Wellness & Team Training', desc: 'Séance privée pour équipes et entreprises à Genève : cohésion, gestion du stress et énergie.' },
+        en: { title: 'Corporate Wellness & Team Training', desc: 'Private team training for Geneva companies: cohesion, stress resilience, and executive energy.' } },
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', fr: 'Tous (22)', en: 'All (22)' },
+      { id: 'private', fr: 'Coaching Privé', en: 'Private Coaching' },
+      { id: 'packs', fr: 'Packs Séances', en: 'Session Packs' },
+      { id: 'duo', fr: 'Duo & Small Group', en: 'Duo & Small Group' },
+      { id: 'assess', fr: 'Bilans & Nutrition', en: 'Assessments & Nutrition' },
+      { id: 'online', fr: 'Online & Corporate', en: 'Online & Corporate' },
+    ];
+
+    const I18N = {
+      fr: {
+        nav_studio: 'Le Studio',
+        nav_services: '22 Services & Tarifs',
+        nav_method: 'Méthode',
+        nav_coach: 'Sylvain Delobel',
+        nav_contact: 'Contact',
+        nav_cta: 'Bilan Découverte',
+        hero_badge: 'Avenue de Chamonix 7 · 1207 Genève · Studio Privé',
+        hero_title_1: 'FORGEZ VOTRE',
+        hero_title_2: 'PERFORMANCE.',
+        hero_subtitle: "Coaching sportif 1-to-1 d'élite au cœur des Eaux-Vives. Espace 100% privatisé, programmation athlétique sur-mesure et suivi 360° dirigé par Sylvain Delobel.",
+        hero_cta_1: 'Voir les 22 Services & Tarifs',
+        hero_cta_2: 'Bilan Découverte',
+        metric_1: 'Prestations Sur-Mesure',
+        metric_2: 'Espace Privatisé 1-to-1',
+        metric_3: 'Genève · Eaux-Vives',
+        metric_4: 'Tarifs Clairs & Transparents',
+        studio_kicker: 'SANCTUAIRE DE PERFORMANCE',
+        studio_title: 'ZÉRO DISTRACTION. RÉSULTATS PURS.',
+        studio_desc: 'Un studio confidentiel équipé de matériel de force olympique, racks professionnels et zones de mobilité. Réservé exclusivement à votre séance.',
+        services_kicker: 'CARTE DES PRESTATIONS',
+        services_title: '22 SERVICES & TARIFS CHF',
+        services_subtitle: 'Sélectionnez une catégorie ou cliquez sur une prestation pour explorer les détails et réserver votre créneau en un clic.',
+        book_btn: 'Réserver cette prestation',
+        scan_kicker: 'PROTOCOLE DE TRANSFORMATION',
+        scan_title: "DE L'INTENTION À LA PERFORMANCE",
+        scan_desc: 'Faites glisser le faisceau cobalt ou scrollez pour révéler la méthode Perform Studio : biomécanique, intensité calibrée et progression mesurable.',
+        coach_kicker: 'VOTRE COACH',
+        coach_title: 'SYLVAIN DELOBEL',
+        coach_bio_1: "Fort de plus de 10 ans d'expérience auprès de dirigeants, athlètes exigeants et particuliers à Genève, Sylvain Delobel a fondé Perform Studio avec une vision claire : offrir un accompagnement d'une précision chirurgicale dans un cadre totalement privé.",
+        coach_bio_2: 'Chaque séance combine préparation physique, prévention des blessures, boxe fonctionnelle et optimisation nutritionnelle pour bâtir un corps fort, athlétique et durable.',
+        coach_h1: 'Exclusivité Totale',
+        coach_h2: 'Approche Holistique',
+        coach_h3: 'Genève Eaux-Vives',
+        coach_cta: 'Réserver un Bilan avec Sylvain',
+        book_kicker: 'PRENDRE RENDEZ-VOUS',
+        book_title: "DÉMARREZ AUJOURD'HUI.",
+        book_desc: 'Choisissez votre prestation parmi nos 22 services. Sylvain vous recontacte sous 24h pour confirmer votre premier créneau au studio.',
+        info_address_label: 'ADRESSE DU STUDIO',
+        info_hours_label: 'HORAIRES',
+        info_hours_val: 'Lun – Sam : 06:30 – 21:00',
+        info_hours_sub: 'Sur rendez-vous uniquement',
+        form_name: 'Nom Complet *',
+        form_email: 'Email *',
+        form_phone: 'Téléphone',
+        form_service: 'Prestation Souhaitée (22 Services) *',
+        form_message: 'Objectifs & Disponibilités',
+        form_submit: 'Envoyer ma demande de réservation',
+        form_success: 'Merci ! Votre demande pour « {service} » a bien été enregistrée. Sylvain Delobel vous recontactera sous 24h.',
+      },
+      en: {
+        nav_studio: 'The Studio',
+        nav_services: '22 Services & Fees',
+        nav_method: 'Method',
+        nav_coach: 'Sylvain Delobel',
+        nav_contact: 'Contact',
+        nav_cta: 'Discovery Assessment',
+        hero_badge: 'Avenue de Chamonix 7 · 1207 Geneva · Private Studio',
+        hero_title_1: 'FORGE YOUR',
+        hero_title_2: 'PERFORMANCE.',
+        hero_subtitle: 'Elite 1-to-1 personal training in the heart of Eaux-Vives, Geneva. 100% private studio, bespoke athletic programming, and 360° coaching led by Sylvain Delobel.',
+        hero_cta_1: 'Explore 22 Services & CHF Fees',
+        hero_cta_2: 'Discovery Assessment',
+        metric_1: 'Bespoke Services',
+        metric_2: '100% Private 1-to-1',
+        metric_3: 'Geneva · Eaux-Vives',
+        metric_4: 'Transparent CHF Fees',
+        studio_kicker: 'PERFORMANCE SANCTUARY',
+        studio_title: 'ZERO DISTRACTIONS. PURE RESULTS.',
+        studio_desc: 'A confidential studio equipped with Olympic strength gear, pro racks, and mobility zones. Reserved exclusively for your session.',
+        services_kicker: 'SERVICE MENU',
+        services_title: '22 SERVICES & CHF FEES',
+        services_subtitle: 'Filter by category or open any service to review details and pre-select it for booking in one click.',
+        book_btn: 'Book this service',
+        scan_kicker: 'TRANSFORMATION PROTOCOL',
+        scan_title: 'FROM INTENTION TO PERFORMANCE',
+        scan_desc: 'Drag the cobalt beam or scroll to reveal the Perform Studio method: biomechanics, calibrated intensity, and measurable progression.',
+        coach_kicker: 'YOUR HEAD COACH',
+        coach_title: 'SYLVAIN DELOBEL',
+        coach_bio_1: 'With over 10 years of experience coaching executives, athletes, and demanding clients in Geneva, Sylvain Delobel founded Perform Studio with one vision: surgical-precision coaching in a completely private setting.',
+        coach_bio_2: 'Every session blends strength & conditioning, injury prevention, functional boxing, and nutrition optimization to build a strong, athletic, resilient body.',
+        coach_h1: 'Total Exclusivity',
+        coach_h2: 'Holistic Approach',
+        coach_h3: 'Geneva Eaux-Vives',
+        coach_cta: 'Book an Assessment with Sylvain',
+        book_kicker: 'BOOK YOUR SESSION',
+        book_title: 'START TODAY.',
+        book_desc: 'Select your preferred option from our 22 services. Sylvain will reply within 24 hours to confirm your first studio slot.',
+        info_address_label: 'STUDIO ADDRESS',
+        info_hours_label: 'OPENING HOURS',
+        info_hours_val: 'Mon – Sat: 06:30 – 21:00',
+        info_hours_sub: 'By appointment only',
+        form_name: 'Full Name *',
+        form_email: 'Email *',
+        form_phone: 'Phone',
+        form_service: 'Selected Service (22 Options) *',
+        form_message: 'Goals & Preferred Times',
+        form_submit: 'Send Booking Request',
+        form_success: 'Thank you! Your request for "{service}" has been received. Sylvain Delobel will contact you within 24 hours.',
+      },
+    };
+
+    // App State
+    let currentLang = 'fr';
+    let currentCategory = 'all';
+    let activeServiceId = 1;
+    let scannerManuallyDragged = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wideScreen = window.matchMedia('(min-width: 640px)');
+
+    // Safe Image Loader with Fallback
+    function applyImage(el, url) {
+      if (!el) return;
+      el.onerror = () => {
+        el.onerror = null;
+        el.src = FALLBACK_IMG;
+      };
+      el.src = url;
+    }
+
+    // Initialize Static Images
+    function initImages() {
+      applyImage(document.getElementById('hero-bg-img'), SITE_IMAGES.hero);
+      applyImage(document.getElementById('studio-showcase-img'), SITE_IMAGES.studio);
+      applyImage(document.getElementById('scanner-color-img'), SITE_IMAGES.scanner);
+      applyImage(document.getElementById('scanner-bw-img'), SITE_IMAGES.scanner);
+      applyImage(document.getElementById('coach-portrait-img'), SITE_IMAGES.coach);
+    }
+
+    // Get Filtered Services
+    function getFilteredServices() {
+      return currentCategory === 'all'
+        ? SERVICES
+        : SERVICES.filter((s) => s.cat === currentCategory);
+    }
+
+    // Render Category Pills
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      const scrollLeft = container.scrollLeft;
+      const restoreFocus = container.contains(document.activeElement);
+      container.innerHTML = CATEGORIES.map((c) => {
+        const active = c.id === currentCategory;
+        return `
+          <button
+            type="button"
+            aria-pressed="${active}"
+            onclick="selectCategory('${c.id}')"
+            class="px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border ${
+              active
+                ? 'bg-cobalt border-cobalt text-white cobalt-glow'
+                : 'bg-panel border-white/10 text-zinc-300 hover:border-white/30 hover:text-white'
+            }">
+            ${c[currentLang]}
+          </button>
+        `;
+      }).join('');
+      container.scrollLeft = scrollLeft;
+      if (restoreFocus) container.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    }
+
+    // Render 3D Tilted Photo Card Deck
+    function renderCardDeck() {
+      const filtered = getFilteredServices();
+      let activeIdx = filtered.findIndex((s) => s.id === activeServiceId);
+      if (activeIdx === -1) {
+        activeIdx = 0;
+        activeServiceId = filtered[0].id;
+      }
+
+      const deck = document.getElementById('card-deck');
+      // Show active card + next 2 cards in stack
+      const visibleCards = [];
+      for (let offset = 0; offset < Math.min(3, filtered.length); offset++) {
+        const item = filtered[(activeIdx + offset) % filtered.length];
+        visibleCards.push({ item, offset });
+      }
+
+      deck.innerHTML = visibleCards
+        .reverse()
+        .map(({ item, offset }) => {
+          const translateY = offset * 16;
+          const scale = 1 - offset * 0.055;
+          const rotate = offset === 0 ? -1.5 : offset === 1 ? 2.5 : -3.5;
+          const opacity = offset === 0 ? 1 : offset === 1 ? 0.65 : 0.35;
+          const zIndex = 30 - offset * 10;
+
+          return `
+            <div
+              class="deck-card bg-panel"
+              style="z-index:${zIndex}; opacity:${opacity}; transform: translateY(${translateY}px) scale(${scale}) rotate(${rotate}deg);"
+            >
+              <img src="${item.img}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" alt="${item[currentLang].title}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+              <div class="absolute top-5 left-5 px-3.5 py-1.5 rounded-lg bg-cobalt text-white font-anton text-lg tracking-wider shadow-lg">
+                ${item.price}
+              </div>
+              <div class="absolute top-5 right-5 px-3 py-1.5 rounded-lg bg-obsidian/80 backdrop-blur-md border border-white/10 text-xs font-barlow uppercase tracking-widest text-zinc-200">
+                ${item.duration}
+              </div>
+              <div class="absolute bottom-6 left-6 right-6">
+                <div class="text-xs font-barlow uppercase tracking-[0.2em] text-cobalt-glow font-bold">
+                  #${String(item.id).padStart(2, '0')} · PERFORM STUDIO
+                </div>
+                <div class="font-anton text-2xl sm:text-3xl uppercase text-white leading-tight mt-1">
+                  ${item[currentLang].title}
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Update Deck Footer Labels
+      const activeItem = filtered[activeIdx];
+      const catObj = CATEGORIES.find((c) => c.id === activeItem.cat);
+      document.getElementById('deck-category-label').textContent = catObj ? catObj[currentLang] : '';
+      document.getElementById('deck-title-label').textContent = activeItem[currentLang].title;
+    }
+
+    // Render 22-Service Accordion
+    function renderAccordion() {
+      const filtered = getFilteredServices();
+      const container = document.getElementById('services-accordion');
+      const bookLabel = I18N[currentLang].book_btn;
+
+      container.innerHTML = filtered
+        .map((s) => {
+          const isActive = s.id === activeServiceId;
+          return `
+            <div class="accordion-item rounded-2xl border transition-all ${
+              isActive
+                ? 'active bg-panel border-cobalt/70 shadow-lg shadow-cobalt/10'
+                : 'bg-charcoal/80 border-white/10 hover:border-white/25'
+            }">
+              <button
+                type="button"
+                onclick="selectService(${s.id})"
+                class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-4 text-left"
+              >
+                <div class="service-info flex items-center gap-4 min-w-0">
+                  <span class="font-barlow text-sm font-bold ${isActive ? 'text-cobalt-glow' : 'text-zinc-500'}">
+                    ${String(s.id).padStart(2, '0')}
+                  </span>
+                  <div class="min-w-0">
+                    <div class="service-name font-semibold text-sm sm:text-base text-white truncate">${s[currentLang].title}</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">${s.duration}</div>
+                  </div>
+                </div>
+                <div class="service-price flex items-center gap-3 shrink-0">
+                  <span class="font-anton text-lg sm:text-xl tracking-wide ${isActive ? 'text-cobalt-glow' : 'text-white'}">
+                    ${s.price}
+                  </span>
+                  <svg class="w-4 h-4 text-zinc-400 transition-transform duration-300 ${isActive ? 'rotate-180 text-cobalt-glow' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </div>
+              </button>
+
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-1 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p class="text-sm text-zinc-300 leading-relaxed max-w-xl">
+                      ${s[currentLang].desc}
+                    </p>
+                    <button
+                      type="button"
+                      onclick="bookService(${s.id})"
+                      class="shrink-0 px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-glow text-white text-xs font-bold uppercase tracking-wider transition-all"
+                    >
+                      ${bookLabel}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // Populate Booking Dropdown with All 22 Services
+    function renderBookingDropdown() {
+      const select = document.getElementById('booking-service-select');
+      const currentVal = select.value;
+      select.innerHTML = SERVICES.map(
+        (s) => `<option value="${s.id}">${String(s.id).padStart(2, '0')}. ${s[currentLang].title} — ${s.price}</option>`
+      ).join('');
+      if (currentVal) select.value = currentVal;
+    }
+
+    // Interaction Handlers
+    function selectCategory(catId) {
+      currentCategory = catId;
+      const filtered = getFilteredServices();
+      if (filtered.length > 0) activeServiceId = filtered[0].id;
+      renderCategoryFilters();
+      renderCardDeck();
+      renderAccordion();
+    }
+
+    function selectService(id) {
+      activeServiceId = id;
+      renderCardDeck();
+      renderAccordion();
+    }
+
+    function stepDeck(dir) {
+      const filtered = getFilteredServices();
+      const idx = filtered.findIndex((s) => s.id === activeServiceId);
+      const nextIdx = (idx + dir + filtered.length) % filtered.length;
+      activeServiceId = filtered[nextIdx].id;
+      renderCardDeck();
+      renderAccordion();
+    }
+
+    function bookService(id) {
+      const select = document.getElementById('booking-service-select');
+      select.value = String(id);
+      document.getElementById('booking').scrollIntoView();
+    }
+
+    // Bilingual FR / EN Switcher
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update Toggle Buttons
+      const btnFr = document.getElementById('btn-lang-fr');
+      const btnEn = document.getElementById('btn-lang-en');
+      btnFr.setAttribute('aria-pressed', String(lang === 'fr'));
+      btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+      if (lang === 'fr') {
+        btnFr.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all bg-cobalt text-white';
+        btnEn.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all text-zinc-400 hover:text-white';
+      } else {
+        btnEn.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all bg-cobalt text-white';
+        btnFr.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all text-zinc-400 hover:text-white';
+      }
+
+      // Translate Static Text
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+
+      renderCategoryFilters();
+      renderCardDeck();
+      renderAccordion();
+      renderBookingDropdown();
+    }
+
+    // Transformation Scanner Beam (Drag + Scroll)
+    function updateScannerPosition(percent) {
+      const clamped = Math.max(4, Math.min(96, percent));
+      const bwLayer = document.getElementById('scanner-bw-layer');
+      const beam = document.getElementById('scanner-beam');
+      bwLayer.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      beam.style.left = `${clamped}%`;
+    }
+
+    function initScannerInteraction() {
+      const container = document.getElementById('scanner-container');
+      let dragging = false;
+
+      const handleMove = (clientX) => {
+        const rect = container.getBoundingClientRect();
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        scannerManuallyDragged = true;
+        updateScannerPosition(pct);
+      };
+
+      container.addEventListener('mousedown', (e) => {
+        dragging = true;
+        handleMove(e.clientX);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (dragging) handleMove(e.clientX);
+      });
+      window.addEventListener('mouseup', () => {
+        dragging = false;
+      });
+
+      container.addEventListener('touchstart', (e) => {
+        dragging = true;
+        if (e.touches[0]) handleMove(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (dragging && e.touches[0]) handleMove(e.touches[0].clientX);
+      }, { passive: true });
+      const stopDragging = () => { dragging = false; };
+      window.addEventListener('touchend', stopDragging);
+      window.addEventListener('touchcancel', stopDragging);
+    }
+
+    // Scroll Effects: Progress Bar, Hero Parallax, Studio Scale, Scanner Scroll Sync
+    function handleScrollEffects() {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.max(0, Math.min(1, scrollY / docHeight)) : 0;
+      document.getElementById('scroll-progress').style.transform = `scaleX(${progress})`;
+      if (reducedMotion.matches) return;
+
+      // Hero Parallax
+      const heroImg = document.getElementById('hero-bg-img');
+      if (wideScreen.matches && scrollY < window.innerHeight * 1.2) {
+        heroImg.style.transform = `translateY(${scrollY * 0.22}px) scale(1.06)`;
+      }
+
+      // Studio Showcase Subtle Scale
+      const studioImg = document.getElementById('studio-showcase-img');
+      if (wideScreen.matches) {
+        const rect = studioImg.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          const ratio = 1 - Math.max(0, Math.min(1, rect.top / window.innerHeight));
+          const scale = 1 + ratio * 0.08;
+          studioImg.style.transform = `scale(${scale.toFixed(4)})`;
+        }
+      }
+
+      // Scanner Beam Scroll Sync (until user manually drags)
+      if (!scannerManuallyDragged) {
+        const scanner = document.getElementById('scanner-container');
+        if (scanner) {
+          const rect = scanner.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            const pct = ((window.innerHeight - rect.top) / (window.innerHeight + rect.height)) * 100;
+            updateScannerPosition(pct);
+          }
+        }
+      }
+    }
+
+    // Booking Form Submission
+    function initBookingForm() {
+      const form = document.getElementById('booking-form');
+      const feedback = document.getElementById('booking-feedback');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const selectedId = Number(document.getElementById('booking-service-select').value);
+        const serviceObj = SERVICES.find((s) => s.id === selectedId) || SERVICES[0];
+        const msg = I18N[currentLang].form_success.replace('{service}', serviceObj[currentLang].title);
+
+        feedback.textContent = msg;
+        feedback.classList.remove('hidden');
+        form.reset();
+        document.getElementById('booking-service-select').value = String(selectedId);
+      });
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      initImages();
+      setLanguage('fr');
+      initScannerInteraction();
+      initBookingForm();
+
+      // Deck Buttons
+      document.getElementById('deck-prev').addEventListener('click', () => stepDeck(-1));
+      document.getElementById('deck-next').addEventListener('click', () => stepDeck(1));
+
+      // Mobile Menu Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      function setMenuOpen(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+      menuBtn.addEventListener('click', () => setMenuOpen(mobileMenu.classList.contains('hidden')));
+      mobileMenu.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenuOpen(false);
+      });
+      document.querySelector('header').addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false);
+          menuBtn.focus();
+        }
+      });
+
+      // Initialize Lenis Smooth Scroll
+      try {
+        if (typeof Lenis !== 'undefined') {
+          const lenis = new Lenis({
+            duration: 1.15,
+            virtualScroll: () => wideScreen.matches && !reducedMotion.matches,
+          });
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+      } catch (err) {
+        console.warn('Lenis fallback to native smooth scroll:', err);
+      }
+
+      window.addEventListener('scroll', handleScrollEffects, { passive: true });
+      function refreshScrollEffects() {
+        document.getElementById('hero-bg-img').style.removeProperty('transform');
+        document.getElementById('studio-showcase-img').style.removeProperty('transform');
+        handleScrollEffects();
+      }
+      wideScreen.addEventListener('change', refreshScrollEffects);
+      reducedMotion.addEventListener('change', refreshScrollEffects);
+      handleScrollEffects();
+    });
+  </script>
+</body>
+</html>
