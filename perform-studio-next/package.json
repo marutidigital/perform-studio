@@ -1,0 +1,19 @@
+{
+  "name": "perform-studio-geneve",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@fontsource/anton-sc": "^5.2.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,376 @@
+[
+  {
+    "id": 1,
+    "cat": "private",
+    "slug": "personal-training",
+    "fr": {
+      "title": "Coaching Privé 1-to-1 (Séance Unique)",
+      "desc": "Séance individuelle 100% sur-mesure en studio privatisé : force, hypertrophie, perte de poids ou conditionnement.",
+      "price": "CHF 150",
+      "duration": "60 min"
+    },
+    "en": {
+      "title": "Private 1-to-1 Coaching (Single Session)",
+      "desc": "100% bespoke individual session in our private studio: strength, hypertrophy, fat loss, or conditioning.",
+      "price": "CHF 150",
+      "duration": "60 min"
+    }
+  },
+  {
+    "id": 2,
+    "cat": "private",
+    "slug": "coaching-express-haute-intensite",
+    "fr": {
+      "title": "Coaching Express Haute Intensité",
+      "desc": "Format optimisé 45 minutes pour les agendas chargés : intensité métabolique et efficacité maximale.",
+      "price": "CHF 110",
+      "duration": "45 min"
+    },
+    "en": {
+      "title": "Express High-Intensity Coaching",
+      "desc": "Optimized 45-minute format for busy executives: metabolic intensity and maximum efficiency.",
+      "price": "CHF 110",
+      "duration": "45 min"
+    }
+  },
+  {
+    "id": 3,
+    "cat": "private",
+    "slug": "coaching-a-domicile-ou-exterieur",
+    "fr": {
+      "title": "Coaching à Domicile ou Extérieur (Genève)",
+      "desc": "Votre coach se déplace à votre domicile, hôtel ou parc à Genève avec le matériel adapté.",
+      "price": "CHF 180",
+      "duration": "60 min"
+    },
+    "en": {
+      "title": "Home or Outdoor Coaching (Geneva)",
+      "desc": "Your coach comes to your home, hotel, or Geneva park with dedicated training equipment.",
+      "price": "CHF 180",
+      "duration": "60 min"
+    }
+  },
+  {
+    "id": 4,
+    "cat": "private",
+    "slug": "preparation-physique-specifique-sport",
+    "fr": {
+      "title": "Préparation Physique Spécifique Sport",
+      "desc": "Développement de la puissance, explosivité et endurance pour tennis, ski, golf, trail ou sports de combat.",
+      "price": "CHF 160",
+      "duration": "60 min"
+    },
+    "en": {
+      "title": "Sport-Specific Athletic Conditioning",
+      "desc": "Power, explosiveness, and endurance programming tailored for tennis, skiing, golf, trail, or combat sports.",
+      "price": "CHF 160",
+      "duration": "60 min"
+    }
+  },
+  {
+    "id": 5,
+    "cat": "private",
+    "slug": "reathletisation-post-blessure",
+    "fr": {
+      "title": "Réathlétisation & Post-Blessure",
+      "desc": "Reprise progressive et sécurisée après blessure ou chirurgie, en lien avec vos objectifs fonctionnels.",
+      "price": "CHF 160",
+      "duration": "60 min"
+    },
+    "en": {
+      "title": "Rehab & Post-Injury Return to Sport",
+      "desc": "Progressive, safe return to training following injury or surgery, focused on joint stability and strength.",
+      "price": "CHF 160",
+      "duration": "60 min"
+    }
+  },
+  {
+    "id": 6,
+    "cat": "private",
+    "slug": "boxing-athletic-conditioning",
+    "fr": {
+      "title": "Boxing & Athletic Conditioning",
+      "desc": "Travail technique aux pattes d’ours combiné à un conditionnement cardio-musculaire intense.",
+      "price": "CHF 150",
+      "duration": "60 min"
+    },
+    "en": {
+      "title": "Boxing & Athletic Conditioning",
+      "desc": "Technical pad work combined with high-output cardiovascular and muscular conditioning.",
+      "price": "CHF 150",
+      "duration": "60 min"
+    }
+  },
+  {
+    "id": 7,
+    "cat": "packs",
+    "slug": "transformation-program",
+    "fr": {
+      "title": "Pack Découverte — 5 Séances",
+      "desc": "CHF 145 / séance. Idéal pour lancer une dynamique solide et maîtriser les fondamentaux techniques.",
+      "price": "CHF 725",
+      "duration": "5 × 60 min"
+    },
+    "en": {
+      "title": "Starter Pack — 5 Sessions",
+      "desc": "CHF 145 / session. Ideal to build momentum and master foundational movement patterns.",
+      "price": "CHF 725",
+      "duration": "5 × 60 min"
+    }
+  },
+  {
+    "id": 8,
+    "cat": "packs",
+    "slug": "pack-progression-10-seances",
+    "fr": {
+      "title": "Pack Progression — 10 Séances",
+      "desc": "CHF 140 / séance. Suivi structuré sur 1 à 2 mois avec ajustements continus des charges.",
+      "price": "CHF 1’400",
+      "duration": "10 × 60 min"
+    },
+    "en": {
+      "title": "Progression Pack — 10 Sessions",
+      "desc": "CHF 140 / session. Structured 1–2 month coaching block with progressive overload tracking.",
+      "price": "CHF 1’400",
+      "duration": "10 × 60 min"
+    }
+  },
+  {
+    "id": 9,
+    "cat": "packs",
+    "slug": "pack-transformation-20-seances",
+    "fr": {
+      "title": "Pack Transformation — 20 Séances",
+      "desc": "CHF 130 / séance. Programme complet de recomposition corporelle avec bilans intermédiaires inclus.",
+      "price": "CHF 2’600",
+      "duration": "20 × 60 min"
+    },
+    "en": {
+      "title": "Transformation Pack — 20 Sessions",
+      "desc": "CHF 130 / session. Complete body recomposition block including mid-point progress assessments.",
+      "price": "CHF 2’600",
+      "duration": "20 × 60 min"
+    }
+  },
+  {
+    "id": 10,
+    "cat": "packs",
+    "slug": "pack-performance-30-seances",
+    "fr": {
+      "title": "Pack Performance — 30 Séances",
+      "desc": "CHF 125 / séance. Accompagnement saisonnier pour résultats athlétiques profonds et durables.",
+      "price": "CHF 3’750",
+      "duration": "30 × 60 min"
+    },
+    "en": {
+      "title": "Performance Pack — 30 Sessions",
+      "desc": "CHF 125 / session. Seasonal athletic coaching for deep, sustainable physical results.",
+      "price": "CHF 3’750",
+      "duration": "30 × 60 min"
+    }
+  },
+  {
+    "id": 11,
+    "cat": "packs",
+    "slug": "pack-elite-annuel-40-seances",
+    "fr": {
+      "title": "Pack Élite Annuel — 40 Séances",
+      "desc": "CHF 120 / séance. Notre tarif le plus avantageux avec priorité d’agenda et suivi 360°.",
+      "price": "CHF 4’800",
+      "duration": "40 × 60 min"
+    },
+    "en": {
+      "title": "Elite Annual Pack — 40 Sessions",
+      "desc": "CHF 120 / session. Our best per-session rate with priority scheduling and 360° support.",
+      "price": "CHF 4’800",
+      "duration": "40 × 60 min"
+    }
+  },
+  {
+    "id": 12,
+    "cat": "duo",
+    "slug": "1-on-1-coaching",
+    "fr": {
+      "title": "Coaching Duo — Séance Unique",
+      "desc": "Entraînez-vous à deux (couple, amis ou collègues) dans le studio privatisé — CHF 95 par personne.",
+      "price": "CHF 190",
+      "duration": "60 min · 2 pers."
+    },
+    "en": {
+      "title": "Duo Coaching — Single Session",
+      "desc": "Train together (partner, friend, or colleague) in our private studio — CHF 95 per person.",
+      "price": "CHF 190",
+      "duration": "60 min · 2 people"
+    }
+  },
+  {
+    "id": 13,
+    "cat": "duo",
+    "slug": "pack-duo-10-seances",
+    "fr": {
+      "title": "Pack Duo — 10 Séances",
+      "desc": "CHF 90 / personne par séance. Motivation partagée et programmation adaptée à vos deux profils.",
+      "price": "CHF 1’800",
+      "duration": "10 × 60 min · 2 pers."
+    },
+    "en": {
+      "title": "Duo Pack — 10 Sessions",
+      "desc": "CHF 90 / person per session. Shared motivation with programming tailored to both athletes.",
+      "price": "CHF 1’800",
+      "duration": "10 × 60 min · 2 people"
+    }
+  },
+  {
+    "id": 14,
+    "cat": "duo",
+    "slug": "pack-duo-20-seances",
+    "fr": {
+      "title": "Pack Duo — 20 Séances",
+      "desc": "CHF 85 / personne par séance. Transformation à deux sur plusieurs mois avec suivi complet.",
+      "price": "CHF 3’400",
+      "duration": "20 × 60 min · 2 pers."
+    },
+    "en": {
+      "title": "Duo Pack — 20 Sessions",
+      "desc": "CHF 85 / person per session. Multi-month duo transformation with comprehensive tracking.",
+      "price": "CHF 3’400",
+      "duration": "20 × 60 min · 2 people"
+    }
+  },
+  {
+    "id": 15,
+    "cat": "duo",
+    "slug": "small-group-prive",
+    "fr": {
+      "title": "Small Group Privé (3 à 4 personnes)",
+      "desc": "Séance privée en petit groupe : énergie collective, exigence technique et zéro attente.",
+      "price": "CHF 240",
+      "duration": "60 min · 3–4 pers."
+    },
+    "en": {
+      "title": "Private Small Group (3–4 people)",
+      "desc": "Private small-group training: collective energy, technical precision, and zero waiting.",
+      "price": "CHF 240",
+      "duration": "60 min · 3–4 people"
+    }
+  },
+  {
+    "id": 16,
+    "cat": "assess",
+    "slug": "online-coaching",
+    "fr": {
+      "title": "Bilan Découverte & Analyse Biomécanique",
+      "desc": "Évaluation complète posture, mobilité, force et composition corporelle + feuille de route.",
+      "price": "CHF 120",
+      "duration": "60 min"
+    },
+    "en": {
+      "title": "Discovery Assessment & Biomechanical Screen",
+      "desc": "Full posture, mobility, strength, and body composition evaluation plus your custom roadmap.",
+      "price": "CHF 120",
+      "duration": "60 min"
+    }
+  },
+  {
+    "id": 17,
+    "cat": "assess",
+    "slug": "consultation-nutrition-performance",
+    "fr": {
+      "title": "Consultation Nutrition & Performance",
+      "desc": "Stratégie alimentaire personnalisée, calcul des apports et plan pratique adapté à votre rythme.",
+      "price": "CHF 140",
+      "duration": "60 min"
+    },
+    "en": {
+      "title": "Performance Nutrition Consultation",
+      "desc": "Personalized nutrition strategy, macro targets, and practical meal structure for your lifestyle.",
+      "price": "CHF 140",
+      "duration": "60 min"
+    }
+  },
+  {
+    "id": 18,
+    "cat": "assess",
+    "slug": "mobilite-posture-recuperation",
+    "fr": {
+      "title": "Séance Mobilité, Posture & Récupération",
+      "desc": "Décompression articulaire, travail respiratoire et libération myofasciale ciblée.",
+      "price": "CHF 90",
+      "duration": "45 min"
+    },
+    "en": {
+      "title": "Mobility, Posture & Recovery Session",
+      "desc": "Joint decompression, breathwork, and targeted myofascial release for longevity.",
+      "price": "CHF 90",
+      "duration": "45 min"
+    }
+  },
+  {
+    "id": 19,
+    "cat": "assess",
+    "slug": "programmation-sur-mesure",
+    "fr": {
+      "title": "Programmation d’Entraînement Sur-Mesure",
+      "desc": "Planification détaillée sur 6 semaines (salle ou maison) avec vidéos et charges cibles.",
+      "price": "CHF 120",
+      "duration": "Plan 6 sem."
+    },
+    "en": {
+      "title": "Custom 6-Week Training Program",
+      "desc": "Detailed 6-week training plan (gym or home) with exercise videos and load targets.",
+      "price": "CHF 120",
+      "duration": "6-week plan"
+    }
+  },
+  {
+    "id": 20,
+    "cat": "online",
+    "slug": "coaching-online-360-a-distance",
+    "fr": {
+      "title": "Coaching Online 360° (À distance)",
+      "desc": "Application dédiée, programmation hebdomadaire, analyse vidéo de vos mouvements et check-in.",
+      "price": "CHF 290 / mois",
+      "duration": "Suivi continu"
+    },
+    "en": {
+      "title": "360° Online Coaching (Remote)",
+      "desc": "Dedicated app, weekly programming, movement video feedback, and weekly coach check-ins.",
+      "price": "CHF 290 / month",
+      "duration": "Ongoing support"
+    }
+  },
+  {
+    "id": 21,
+    "cat": "online",
+    "slug": "programme-hybride",
+    "fr": {
+      "title": "Programme Hybride (Studio + Online)",
+      "desc": "4 séances privées par mois au studio combinées au suivi digital complet entre vos séances.",
+      "price": "CHF 650 / mois",
+      "duration": "4 séances + Online"
+    },
+    "en": {
+      "title": "Hybrid Program (Studio + Online)",
+      "desc": "4 private studio sessions per month combined with full digital coaching between sessions.",
+      "price": "CHF 650 / month",
+      "duration": "4 sessions + online"
+    }
+  },
+  {
+    "id": 22,
+    "cat": "online",
+    "slug": "corporate-wellness-team-training",
+    "fr": {
+      "title": "Corporate Wellness & Team Training",
+      "desc": "Séance privée pour équipes et entreprises à Genève : cohésion, gestion du stress et énergie.",
+      "price": "CHF 350",
+      "duration": "60 min · Entreprise"
+    },
+    "en": {
+      "title": "Corporate Wellness & Team Training",
+      "desc": "Private team training for Geneva companies: cohesion, stress resilience, and executive energy.",
+      "price": "CHF 350",
+      "duration": "60 min · Company"
+    }
+  }
+]
